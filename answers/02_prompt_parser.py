@@ -7,7 +7,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 
 
-MODEL_NAME = os.getenv("LANGCHAIN_MODEL", "openai:gpt-4.1-mini")
+MODEL_NAME = os.getenv("LANGCHAIN_MODEL", "openai:gpt-4.1-mini-free")
 LABELS = "refund, invoice, technical, membership, other"
 
 

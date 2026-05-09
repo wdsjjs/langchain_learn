@@ -11,7 +11,7 @@ from langchain_core.tools import tool
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCTS_PATH = ROOT / "data" / "products.json"
-MODEL_NAME = os.getenv("LANGCHAIN_MODEL", "openai:gpt-4.1-mini")
+MODEL_NAME = os.getenv("LANGCHAIN_MODEL", "openai:gpt-4.1-mini-free")
 
 
 def load_products() -> list[dict]:

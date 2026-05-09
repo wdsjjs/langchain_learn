@@ -8,7 +8,7 @@ from langchain.agents.middleware import ModelRequest, dynamic_prompt
 from langchain.chat_models import init_chat_model
 
 
-MODEL_NAME = os.getenv("LANGCHAIN_MODEL", "openai:gpt-4.1-mini")
+MODEL_NAME = os.getenv("LANGCHAIN_MODEL", "openai:gpt-4.1-mini-free")
 
 
 class UserContext(TypedDict):

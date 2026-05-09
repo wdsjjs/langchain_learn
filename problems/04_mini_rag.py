@@ -27,7 +27,7 @@ from langchain_core.runnables import RunnableLambda, RunnablePassthrough
 
 ROOT = Path(__file__).resolve().parents[1]
 KB_PATH = ROOT / "data" / "company_kb.md"
-MODEL_NAME = os.getenv("LANGCHAIN_MODEL", "openai:gpt-4.1-mini")
+MODEL_NAME = os.getenv("LANGCHAIN_MODEL", "openai:gpt-4.1-mini-free")
 
 
 def load_documents() -> list[Document]:

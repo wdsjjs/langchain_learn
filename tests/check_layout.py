@@ -1,6 +1,7 @@
 """Check that the learning package has matching problems and answers."""
 
 from pathlib import Path
+import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +40,32 @@ def main() -> None:
 
     if missing:
         raise SystemExit("Missing files:\n" + "\n".join(missing))
+
+    env_example = (ROOT / ".env.example").read_text(encoding="utf-8")
+    required_env = [
+        "OPENAI_API_KEY=your-aihubmix-api-key",
+        "OPENAI_BASE_URL=https://aihubmix.com/v1",
+        "LANGCHAIN_MODEL=openai:gpt-4.1-mini-free",
+    ]
+    missing_env = [line for line in required_env if line not in env_example]
+    if missing_env:
+        raise SystemExit("Missing AIHubMix env defaults:\n" + "\n".join(missing_env))
+
+    tracked_files = subprocess.run(
+        ["git", "ls-files"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.splitlines()
+    leaked_files = []
+    secret_prefix = "s" + "k-"
+    for name in tracked_files:
+        path = ROOT / name
+        if path.is_file() and secret_prefix in path.read_text(encoding="utf-8"):
+            leaked_files.append(name)
+    if leaked_files:
+        raise SystemExit("Potential API key found in tracked files:\n" + "\n".join(leaked_files))
 
     print("layout ok")
 

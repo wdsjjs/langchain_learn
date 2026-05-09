@@ -25,7 +25,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
 
 
-MODEL_NAME = os.getenv("LANGCHAIN_MODEL", "openai:gpt-4.1-mini")
+MODEL_NAME = os.getenv("LANGCHAIN_MODEL", "openai:gpt-4.1-mini-free")
 
 
 @tool

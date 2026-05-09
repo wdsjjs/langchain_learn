@@ -26,7 +26,7 @@ from langchain.chat_models import init_chat_model
 from langchain_core.tools import tool
 
 
-MODEL_NAME = os.getenv("LANGCHAIN_MODEL", "openai:gpt-4.1-mini")
+MODEL_NAME = os.getenv("LANGCHAIN_MODEL", "openai:gpt-4.1-mini-free")
 ATTEMPTS = {"unstable_inventory": 0}
 
 

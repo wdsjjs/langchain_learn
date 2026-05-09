@@ -34,14 +34,17 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-如果你使用 OpenAI 兼容模型：
+如果你使用 AIHubMix 这类 OpenAI 兼容模型：
 
 ```powershell
-$env:OPENAI_API_KEY="你的 key"
-$env:LANGCHAIN_MODEL="openai:gpt-4.1-mini"
+$env:OPENAI_API_KEY="你的 AIHubMix key"
+$env:OPENAI_BASE_URL="https://aihubmix.com/v1"
+$env:LANGCHAIN_MODEL="openai:gpt-4.1-mini-free"
 ```
 
-如果你使用别的模型提供商，把 `LANGCHAIN_MODEL` 换成 LangChain 支持的 provider:model 格式。
+免费模型通常以 `-free` 结尾。不要把真实 API key 写进代码或提交到 GitHub；本仓库只提交 `.env.example` 里的占位值。
+
+如果你使用别的模型提供商，把 `OPENAI_BASE_URL` 和 `LANGCHAIN_MODEL` 换成对应服务的配置。
 
 ## 学习顺序
 

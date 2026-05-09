@@ -7,17 +7,27 @@
 ```python
 from langchain.chat_models import init_chat_model
 
-model = init_chat_model("openai:gpt-4.1-mini")
+model = init_chat_model("openai:gpt-4.1-mini-free")
 ```
 
-真实项目里建议从环境变量读取：
+AIHubMix 使用 OpenAI 兼容接口，先设置环境变量：
+
+```powershell
+$env:OPENAI_API_KEY="你的 AIHubMix key"
+$env:OPENAI_BASE_URL="https://aihubmix.com/v1"
+$env:LANGCHAIN_MODEL="openai:gpt-4.1-mini-free"
+```
+
+真实项目里建议从环境变量读取模型名：
 
 ```python
 import os
 
-model_name = os.getenv("LANGCHAIN_MODEL", "openai:gpt-4.1-mini")
+model_name = os.getenv("LANGCHAIN_MODEL", "openai:gpt-4.1-mini-free")
 model = init_chat_model(model_name)
 ```
+
+不要把真实 API key 写进代码或提交到 GitHub。
 
 ## 2. Prompt 模板
 
