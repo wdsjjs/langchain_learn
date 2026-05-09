@@ -1,0 +1,23 @@
+[
+  {
+    "id": "course-basic",
+    "name": "LangChain 基础课",
+    "price": 199,
+    "stock": 99,
+    "tags": ["langchain", "beginner"]
+  },
+  {
+    "id": "course-agent",
+    "name": "Agent 实战课",
+    "price": 399,
+    "stock": 42,
+    "tags": ["agent", "tool", "rag"]
+  },
+  {
+    "id": "camp-enterprise",
+    "name": "企业 AI 应用训练营",
+    "price": 3999,
+    "stock": 8,
+    "tags": ["enterprise", "rag", "workflow"]
+  }
+]
